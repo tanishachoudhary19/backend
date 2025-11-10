@@ -1,0 +1,21 @@
+<%- include('header') %>
+
+<h2>Downline for <%= member.name %> (<%= member.member_code %>)</h2>
+
+<h3>Left</h3>
+<% if (left) { %>
+  <p><strong><%= left.name %></strong> — <%= left.member_code %></p>
+  <p>Left count: <%= left.left_count %>, Right count: <%= left.right_count %></p>
+<% } else { %>
+  <p>No left member</p>
+<% } %>
+
+<h3>Right</h3>
+<% if (right) { %>
+  <p><strong><%= right.name %></strong> — <%= right.member_code %></p>
+  <p>Left count: <%= right.left_count %>, Right count: <%= right.right_count %></p>
+<% } else { %>
+  <p>No right member</p>
+<% } %>
+
+<%- include('footer') %>

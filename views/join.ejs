@@ -1,0 +1,36 @@
+<%- include('header') %>
+
+<h2>Member Joining Form</h2>
+
+<% if (error) { %>
+  <div class="error"><%= error %></div>
+<% } %>
+
+<form method="post" action="/join">
+  <label>Name</label>
+  <input type="text" name="name" value="<%= values.name || '' %>" />
+
+  <label>Email</label>
+  <input type="email" name="email" value="<%= values.email || '' %>" />
+
+  <label>Mobile</label>
+  <input type="text" name="mobile" value="<%= values.mobile || '' %>" />
+
+  <label>Password (for login)</label>
+  <input type="password" name="password" />
+
+  <label>Sponsor Code</label>
+  <input type="text" name="sponsor_code" value="<%= values.sponsor_code || '' %>" />
+  <small>If this is the first member, leave Sponsor Code blank to create the root member.</small>
+
+  <label>Position</label>
+  <select name="position">
+    <option value="left" <%= (values.position==='left') ? 'selected' : '' %>>Left</option>
+    <option value="right" <%= (values.position==='right') ? 'selected' : '' %>>Right</option>
+  </select>
+
+  <div style="margin-top:12px">
+    <button type="submit">Join</button>
+  </div>
+</form>
+<%- include('footer') %>
